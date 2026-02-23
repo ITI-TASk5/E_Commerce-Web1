@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedStore Admin - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:35px;height:35px;">
+                        <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff523b"/><stop offset="100%" stop-color="#ff8a75"/></linearGradient></defs>
+                        <path d="M20 85V65H30V85H50V65H60V85H80V25C80 20 76 15 70 15H30C24 15 20 20 20 25V85Z" fill="url(#g)"/>
+                        <circle cx="35" cy="75" r="5" fill="#fff"/><circle cx="65" cy="75" r="5" fill="#fff"/>
+                    </svg>
+                    <h3>Admin Panel</h3>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="admin.showSection('dashboard')" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" onclick="admin.showSection('products')"><i class="fas fa-box"></i> Products</a></li>
+                <li><a href="#" onclick="admin.showSection('orders')"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="#" onclick="admin.showSection('users')"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="index.html" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:20px;padding-top:20px;"><i class="fas fa-home"></i> Back to Store</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="admin-user">
+                    <div class="user-avatar" style="width:40px;height:40px;">
+                        <span id="adminInitial">A</span>
+                    </div>
+                    <div class="admin-info">
+                        <strong id="adminName">Admin</strong>
+                        <button onclick="admin.logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <button class="menu-toggle" onclick="admin.toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="admin-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary"><i class="fas fa-box"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success"><i class="fas fa-shopping-cart"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-shopping-bag"></i> Recent Orders</h3>
+                        <div id="recentOrdersList"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                        <div id="quickStats">
+                            <div class="quick-stat-item">
+                                <span class="stat-label">Pending Orders</span>
+                                <span class="stat-value" id="pendingOrders">0</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="stat-label">Processing Orders</span>
+                                <span class="stat-value" id="processingOrders">0</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="stat-label">Delivered Orders</span>
+                                <span class="stat-value" id="deliveredOrders">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="productsSection" class="admin-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Products Management</h3>
+                        <button class="btn btn-primary" onclick="admin.openProductModal()">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Old Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="ordersSection" class="admin-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Orders Management</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>User</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="usersSection" class="admin-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Users Management</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Add Product</h3>
+                <button class="modal-close" onclick="admin.closeModal('productModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="admin.saveProduct(event)" id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="pTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" step="0.01" id="pPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Old Price (Optional)</label>
+                        <input type="number" step="0.01" id="pOldPrice">
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" id="pImage" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="pDesc" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Details</h3>
+                <button class="modal-close" onclick="admin.closeModal('orderModal')">×</button>
+            </div>
+            <div class="modal-body" id="orderModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

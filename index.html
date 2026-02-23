@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedStore - Complete E-commerce Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo" onclick="app.navigate('home')">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff523b"/><stop offset="100%" stop-color="#ff8a75"/></linearGradient></defs>
+                    <path d="M20 85V65H30V85H50V65H60V85H80V25C80 20 76 15 70 15H30C24 15 20 20 20 25V85Z" fill="url(#g)"/>
+                    <circle cx="35" cy="75" r="5" fill="#fff"/><circle cx="65" cy="75" r="5" fill="#fff"/>
+                </svg>
+                <span class="logo-text">RedStore</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="app.navigate('home')" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" onclick="app.navigate('products')"><i class="fas fa-shopping-bag"></i> Products</a></li>
+                <li><a href="#" onclick="app.navigate('about')"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#" onclick="app.navigate('contact')"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="app.openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <div id="userMenu" style="display:none; position:relative;">
+                    <div class="user-avatar" onclick="app.toggleDropdown()">
+                        <span id="userInitial">U</span>
+                    </div>
+                    <div class="dropdown" id="userDropdown">
+                        <a href="#" onclick="app.navigate('profile')"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="app.navigate('orders')"><i class="fas fa-box"></i> Orders</a>
+                        <hr>
+                        <a href="#" onclick="app.logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="loginBtn" onclick="app.navigate('login')">Login</button>
+            </div>
+            <button class="menu-toggle" onclick="app.toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">Give Your Lifestyle A New Style!</h1>
+                            <p class="hero-subtitle">Discover premium products at unbeatable prices</p>
+                            <a href="#" class="btn hero-btn" onclick="app.navigate('products')">
+                                <i class="fas fa-shopping-bag"></i> Shop Now
+                            </a>
+                        </div>
+                        <div class="hero-image">
+                            <div class="image-slider">
+                                <img src="https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern Shopping" class="slider-img active">
+                                <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tech Store" class="slider-img">
+                                <img src="https://images.pexels.com/photos/1000740/pexels-photo-1000740.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Retail Store" class="slider-img">
+                                <img src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Store Interior" class="slider-img">
+                            </div>
+                            <div class="slider-dots">
+                                <span class="dot active" onclick="app.goToSlide(0)"></span>
+                                <span class="dot" onclick="app.goToSlide(1)"></span>
+                                <span class="dot" onclick="app.goToSlide(2)"></span>
+                                <span class="dot" onclick="app.goToSlide(3)"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section features-section">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                            <h3>Free Shipping</h3>
+                            <p>Free delivery on orders over $50</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-undo"></i></div>
+                            <h3>Easy Returns</h3>
+                            <p>30-day return policy</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                            <h3>Secure Payment</h3>
+                            <p>100% secure transactions</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                            <h3>24/7 Support</h3>
+                            <p>Dedicated customer service</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">Featured Products</h2>
+                    <div class="product-grid" id="featuredProducts"></div>
+                </div>
+            </section>
+
+            <section class="section categories-section">
+                <div class="container">
+                    <h2 class="section-title">Shop By Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="app.navigate('products')">
+                            <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Footwear">
+                            <div class="category-overlay">
+                                <h3>Footwear</h3>
+                            </div>
+                        </div>
+                        <div class="category-card" onclick="app.navigate('products')">
+                            <img src="https://images.pexels.com/photos/1456705/pexels-photo-1456705.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Clothing">
+                            <div class="category-overlay">
+                                <h3>Clothing</h3>
+                            </div>
+                        </div>
+                        <div class="category-card" onclick="app.navigate('products')">
+                            <img src="https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Electronics">
+                            <div class="category-overlay">
+                                <h3>Electronics</h3>
+                            </div>
+                        </div>
+                        <div class="category-card" onclick="app.navigate('products')">
+                            <img src="https://images.pexels.com/photos/1667088/pexels-photo-1667088.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Accessories">
+                            <div class="category-overlay">
+                                <h3>Accessories</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Page -->
+        <div id="productsPage" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">All Products</h2>
+                    <div class="product-grid" id="allProducts"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">About RedStore</h2>
+                    <div style="max-width:800px;margin:0 auto;text-align:center;">
+                        <p style="font-size:1.1rem;line-height:1.8;margin-bottom:30px;">RedStore is your trusted destination for quality products at competitive prices. We believe in making premium shopping accessible to everyone.</p>
+                        <img src="https://images.pexels.com/photos/1464222/pexels-photo-1464222.jpeg?auto=compress&cs=tinysrgb&w=800" alt="About" style="width:100%;border-radius:12px;box-shadow:var(--shadow-lg);">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">Contact Us</h2>
+                    <div style="max-width:600px;margin:0 auto;">
+                        <form onsubmit="app.handleContact(event)">
+                            <div class="form-group"><label>Name</label><input type="text" required></div>
+                            <div class="form-group"><label>Email</label><input type="email" required></div>
+                            <div class="form-group"><label>Message</label><textarea rows="5" required></textarea></div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+            <div class="auth-page">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Login to your account</p>
+                    </div>
+                    <form onsubmit="app.handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="app.navigate('register')">Register</a></p>
+                        <p style="margin-top:10px;"><small>Admin login: admin@redstore.com / admin</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page">
+            <div class="auth-page">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join RedStore today</p>
+                    </div>
+                    <form onsubmit="app.handleRegister(event)">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="regName" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+                        <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="app.navigate('login')">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">My Profile</h2>
+                    <div style="max-width:600px;margin:0 auto;background:var(--white);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow);" id="profileContent"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="ordersPage" class="page">
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">My Orders</h2>
+                    <div style="max-width:900px;margin:0 auto;" id="ordersContent"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="modal-close" onclick="app.closeModal('cartModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total" id="cartTotal"></div>
+                <button class="btn btn-primary" style="width:100%;margin-top:20px;" onclick="app.checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Product Details</h3>
+                <button class="modal-close" onclick="app.closeModal('productModal')">×</button>
+            </div>
+            <div class="modal-body" id="productModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="modal-close" onclick="app.closeModal('checkoutModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="app.placeOrder(event)">
+                    <div class="form-group"><label>Full Name</label><input type="text" required></div>
+                    <div class="form-group"><label>Phone</label><input type="tel" required></div>
+                    <div class="form-group"><label>Address</label><textarea rows="3" required></textarea></div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select required>
+                            <option>Cash on Delivery</option>
+                            <option>Credit Card</option>
+                        </select>
+                    </div>
+                    <div class="cart-total" id="checkoutTotal"></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px;">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RedStore</h3>
+                    <p>Your trusted destination for quality products at competitive prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="app.navigate('home')"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="#" onclick="app.navigate('products')"><i class="fas fa-angle-right"></i> Products</a></li>
+                        <li><a href="#" onclick="app.navigate('about')"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="#" onclick="app.navigate('contact')"><i class="fas fa-angle-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Store Street, City</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@redstore.com</li>
+                        <li><i class="fas fa-clock"></i> Mon - Sat: 9AM - 9PM</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and updates</p>
+                    <form onsubmit="app.handleNewsletter(event)" class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RedStore. All rights reserved. | Designed with <i class="fas fa-heart"></i> by RedStore Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
